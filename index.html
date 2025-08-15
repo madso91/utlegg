@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Utleggsskjema Nidaros Hockey</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="container">
+  <img src="nidaros-logo.png" alt="Nidaros Hockey Logo" class="logo"/>
+  <h1>Utleggsskjema</h1>
+
+  <form id="utleggForm" onsubmit="return false;">
+    <label for="navn">Navn</label>
+    <input type="text" id="navn" required/>
+
+    <label for="fodsel">Fødselsdato</label>
+    <input type="date" id="fodsel" required/>
+
+    <label for="personnummer">Personnummer</label>
+    <input type="text" id="personnummer" required/>
+
+    <label for="adresse">Adresse</label>
+    <input type="text" id="adresse" required/>
+
+    <label for="telefon">Telefonnummer</label>
+    <input type="tel" id="telefon" required/>
+
+    <label for="kontonummer">Kontonummer</label>
+    <input type="text" id="kontonummer" required/>
+
+    <h2>Kvitteringsbilder med formål og beløp</h2>
+    <div id="utleggContainer"></div>
+    <button type="button" id="leggTilUtleggBtn">+ Legg til nytt utlegg</button>
+
+    <h3>Total: <span id="totalSum">0.00</span> kr</h3>
+
+    <h2>Signatur</h2>
+    <div class="signature-wrap">
+      <canvas id="signatureCanvas" width="500" height="200"></canvas>
+      <div class="signature-actions">
+        <button type="button" id="clearSignature">Tøm signatur</button>
+      </div>
+    </div>
+
+    <button type="button" id="lastNedPdfBtn">📄 Last ned PDF</button>
+  </form>
+
+  <p class="info-text">
+    <strong>Viktig:</strong> Etter at PDF er lastet ned må dokumentet sendes til
+    <a href="mailto:leder@nidaroshockey.no">leder@nidaroshockey.no</a>.
+  </p>
+</div>
+
+<!-- jsPDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="script.js"></script>
+</body>
+</html>
